@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Journal 2025–2026</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #121212;
+    color: #f5f5f5;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #ff6f61;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  th, td {
+    border: 1px solid #555;
+    padding: 15px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: #222;
+    color: #ff6f61;
+  }
+
+  td {
+    background-color: #1a1a1a;
+    position: relative;
+  }
+
+  .highlight {
+    cursor: pointer;
+    color: #00ffff;
+    transition: all 0.3s ease;
+  }
+
+  /* Glow animation */
+  .highlight:hover {
+    text-shadow: 0 0 8px #00ffff, 0 0 16px #00ffff;
+    filter: hue-rotate(90deg) saturate(2);
+  }
+
+  .img-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+
+  .img-container img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: all 2s ease;
+    filter: hue-rotate(0deg) saturate(1);
+  }
+
+  .img-container img:hover {
+    filter: hue-rotate(90deg) saturate(2);
+    box-shadow: 0 0 15px #ff6f61;
+  }
+</style>
+</head>
+<body>
+
+<h1>Interview Journal 2025–2026</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tanong / Statement</th>
+      <th>Sagot</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="highlight">Ang pangangabit ba sa maraming karelasyon ay Pagbumalik si ex at gusto nya one is to one at ayaw nya the more the merrier. Kasi selosa sya gusto nya makipagbreak kahit sya tanga hindi ikaw.
+</td>
+      <td class="highlight">
+        Ang sagot ko oo mangalahati sya kung gusto nya kung gusto nya maging masaya sa piling ng iba. Tanggapin nya yung break ang pambabae hindi broken yun kasi ang mga kabet sa utak loyal pero kapag puso nasaktan. Magsisi sya kung magalit man sya, iyak at away si third party nya mangalunya sa ere. Yung mga kabet ko mas loyal mambabae tayo habambuhay kasi ang move on marami masaya kung focus ka sa isa at mang-agaw it’s either focus sila sakin bahala sya sa buhay nya. Maging kuntento sila sakin. Mahal ko sila mahirap ba intindihin yung pagmamahal ang tunay na pagmamahal pinaghihirapan sa lahat hindi ako stick to one sila magstick to one sakin. 
+      </td>
+    </tr>
+    <tr>
+      <td class="highlight">Pagbumalik si ex at gusto nya one is to one at ayaw nya the more the merrier. Kasi selosa sya gusto nya makipagbreak kahit sya tanga hindi ikaw.
+</td>
+      <td class="highlight">
+        Ang sagot ko oo may cheating na nangyayari pero walang away bati. Ang mahal ko kita luma na yun. Kasi ang move on at break ups nangyayari isang beses lang. Dito nahihirapan makamove on ang isang tao akala nila walang bagong darating. Pero dapat may third party nayan once na nakamove on si ex sa mga buhay natin. Masasabi natin loyal ang cheating kapag nagcheat si adultery cheat narin tayo sa concubinage. Para kapag si ex nag-beg at habol ng habol sa luma pati mga bago natin. Wala nakong pakielam dun kapag isang break lang yun. Uulitin nya lang yan magtatangahan kayo dadami ex namin. Ang tanga lang kasi dapat kung sya nanlalaki mambababae nalang kami yun ang mga tamang tao. Kung mahal ko mga yun Hindi sya makikipagbreak kasi cheat yun akala ko mahal mo ako. Pero may iba na pala utak problema. Mahal ko sila kaya uso na ngayon yung open relationship kung puro close relationship hindi mo alam kung hanggang saan patungo lahat bukas yung pinto. Ikaw magdecide ang loyalty sa kanya nagmumula hindi dapat ako maghabol ng susi sya rin dapat. Hindi uso sakin win back si back sila maghabol walang break kung gusto mo masave yung frienships natin. Matuto kang mangalahati at makabet sa party. Wag lang may sabit ka. Kapag ako napaaway sa kabila. Kung magcheat ka ilang beses magchecheat ka rin. Kung ayaw mo ng break payagin mo akong maging masaya tayo sa piling ng iba
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="img-container">
+  <img src="https://picsum.photos/200/200?random=1" alt="Picture 1">
+  <img src="https://picsum.photos/200/200?random=2" alt="Picture 2">
+  <img src="https://picsum.photos/200/200?random=3" alt="Picture 3">
+</div>
+
+<script>
+  // Voice setup
+  const maleVoice = 'Google US English Male';
+  const femaleVoice = 'Google US English Female';
+
+  function speakText(text, gender='male') {
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    if(gender === 'male'){
+      utterance.voice = voices.find(v => v.name.includes('Male')) || voices[0];
+    } else {
+      utterance.voice = voices.find(v => v.name.includes('Female')) || voices[0];
+    }
+    utterance.lang = 'tl-PH';
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // Click event for table
+  document.querySelectorAll('.highlight').forEach((el, index) => {
+    el.addEventListener('click', () => {
+      const gender = index % 2 === 0 ? 'male' : 'female'; // alternate male/female
+      speakText(el.textContent, gender);
+    });
+  });
+
+  // Preload voices
+  window.speechSynthesis.onvoiceschanged = () => {
+    window.speechSynthesis.getVoices();
+  }
+</script>
+
+</body>
+</html>
